@@ -23,7 +23,7 @@ be used as a blinded model ranking.
 ## Run
 
 ```sh
-npm install && (cd template && npm install) && npx playwright install chromium
+npm run setup && npx playwright install chromium
 node bench/run.mjs --isolate --out runs-budget --models <model> --tasks <comma-separated-task-ids> --runs 3 --condition default --capture-on-timeout
 node bench/run.mjs --isolate --out runs-budget --models <model> --tasks <comma-separated-task-ids> --runs 3 --condition told --capture-on-timeout
 node bench/grade.mjs --dir runs-budget --video
@@ -40,6 +40,16 @@ The original design in SPEC.md is historical. BUDGET-PROTOCOL.md defines the rep
 HELDOUT-PROTOCOL.md retains the original task/stress design and deviations. each task’s `set` field keeps development tasks and
 held-out tasks separate in the reports. AUDIT.md records a same-agent visual
 second read. Independent human validation remains outstanding.
+
+## Checks
+
+`npm run verify` runs the unit tests, the Python tests and the calibration
+controls (about 5 s). `npm run setup` installs it as a pre-push hook.
+
+`template/` is the frozen starting project every model built from, so its
+React 18 and Vite 5 pins stay as they are: changing them would change the
+benchmark. `npm audit` flags Vite 5's development-server advisories there; they
+do not reach graded apps, which are served as static builds.
 
 ## Isolation configuration (macOS)
 

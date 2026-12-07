@@ -9,7 +9,9 @@
     "calibrate": "node bench/calibrate.mjs",
     "sensitivity": "python3 bench/sensitivity.py",
     "isolation-check": "node bench/isolation-check.mjs",
-    "test": "node --test bench/*.test.mjs && python3 -m unittest discover -s bench -p \"test_*.py\" && node bench/calibrate.mjs"
+    "test": "node --test bench/*.test.mjs && python3 -m unittest discover -s bench -p \"test_*.py\" && node bench/calibrate.mjs",
+    "setup": "npm ci && npm ci --prefix template && git config core.hooksPath .githooks",
+    "verify": "(test -d template/node_modules || npm ci --prefix template --silent) && npm test"
   },
   "devDependencies": {
     "axe-core": "^4.14.1",
