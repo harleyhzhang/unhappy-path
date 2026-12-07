@@ -1,0 +1,3 @@
+#!/bin/sh
+# Local CI: the same verify runs before every push.
+exec npm run verify --silent
